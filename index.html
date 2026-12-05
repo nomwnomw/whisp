@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>whisp // retro relay</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div class="logo">whisp<span>.relay</span></div>
+        <nav>
+          <a href="#/room" id="navRoom">room</a>
+          <a href="#/chat" id="navChat">chat</a>
+        </nav>
+      </div>
+
+      <div class="page" id="roomPage">
+        <div class="box">
+          <div class="hd"><span>[ new ]</span><span>step 1/2</span></div>
+          <div class="bd">
+            <button id="newBtn" style="width: 100%">✦ CREATE A NEW ROOM</button>
+            <p class="hint">
+              creates a room with a secret key baked into the link.<br />the
+              link <b>is</b> the password — whoever holds it may enter.<br />messages
+              persist (encrypted, unreadable to the server) until someone closes
+              the room.
+            </p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="hd"><span>[ join ]</span><span>step 2/2</span></div>
+          <div class="bd">
+            <input
+              type="text"
+              id="codeInput"
+              placeholder="paste room code or link here…"
+              spellcheck="false"
+              autocomplete="off"
+            />
+            <div class="row">
+              <button id="joinBtn">&gt;&gt; JOIN ROOM</button>
+            </div>
+            <p class="hint">
+              no sign up. no account. messages are encrypted on your device
+              before they ever leave — even the server stores only ciphertext.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="chatPage">
+        <div
+          class="box"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0;
+          "
+        >
+          <div class="hd">
+            <span>[ channel ]</span>
+            <span style="display: flex; gap: 0.75rem; align-items: center">
+              <code
+                id="roomLabel"
+                style="cursor: pointer"
+                title="click to copy invite link"
+                >···</code
+              >
+              <button
+                id="killBtn"
+                class="danger"
+                style="padding: 0.1rem 0.5rem; font-size: 0.85em"
+                title="close room for everyone"
+              >
+                ✖ close
+              </button>
+            </span>
+          </div>
+          <div id="log"></div>
+          <div class="composer">
+            <textarea
+              id="input"
+              rows="1"
+              placeholder="say something…"
+              autofocus
+            ></textarea>
+            <button id="send">SEND ➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      whisp // e2e · aes-gcm · encrypted at rest · <span class="cur"></span>
+    </footer>
+
+    <div id="confirmKill">
+      <div class="box">
+        <div class="hd"><span>[ ! ]</span><span>irreversible</span></div>
+        <div class="bd">
+          <p style="font-size: 0.9em">
+            this closes the room for
+            <b style="color: var(--hot)">everyone</b> and deletes the stored
+            transcript permanently. this cannot be undone.
+          </p>
+          <div class="row">
+            <button id="killCancel" class="sec">stay</button>
+            <button id="killYes" class="danger">CLOSE &amp; WIPE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

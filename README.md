@@ -45,10 +45,16 @@ web host, or browser environment. Known weaknesses, stated plainly:
    controls the JavaScript doing the encryption; a modified/hostile copy
    could exfiltrate keys or plaintext. This limitation applies to all
    browser-based crypto apps without signed/subresource-verified code.
-5. **Replay is possible server-side.** The server cannot forge new
+5. **Credentials ship with the page.** The Supabase project URL and
+   anon key are hardcoded in `index.html` and visible to anyone who
+   views source. This is expected — the anon key is a _publishable_
+   key designed for browsers — but it means strangers can use your
+   Supabase quota for their own rooms. Fine for a personal toy; a
+   concern if you worry about abuse or a public repo fork claiming it.
+6. **Replay is possible server-side.** The server cannot forge new
    messages (GCM integrity), but could replay old ciphertext to a
    rejoining device, which the client will happily display.
-6. **Live kill signals are best-effort.** Closing a room wipes stored
+7. **Live kill signals are best-effort.** Closing a room wipes stored
    rows and ejects connected devices — but a device that lost
    connectivity a moment earlier keeps its in-memory transcript until
    its tab closes.
@@ -97,13 +103,6 @@ const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
 
 Both values are in **Supabase → Project Settings → API**. Use the
 `anon / publishable` key — never the `service_role` key.
-
-> Note: if you plan to commit this to a public repo, replace those
-> constants with an import from a gitignored `config.js`
-> (see `.gitignore`) so your project URL/key don't end up in history.
-> The anon key is _publishable_ (it ships to every visitor's browser
-> anyway), so git-leaking it is messy rather than dangerous — but the
-> `service_role` key is a real secret and must never be committed.
 
 ### 3. Run
 
